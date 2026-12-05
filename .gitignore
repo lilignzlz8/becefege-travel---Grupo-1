@@ -1,0 +1,18 @@
+# Configuración local con credenciales
+config.php
+
+# Archivos subidos desde el panel (se conserva la carpeta)
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+
+# Instalador de un solo uso
+instalar.php
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

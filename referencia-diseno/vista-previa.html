@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Becefegé Travel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--k:#000;--w:#fff;--ch:#2f2f2f;--ash:#898989;--fog:#ddd;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:400;background:var(--w);color:var(--k);line-height:1.4;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}a{color:inherit}
+:focus-visible{outline:2px solid #888;outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top,0px)) 4vw 18px;color:#fff;transition:background .3s}
+nav.solid{background:var(--k)}
+.logo{font-weight:500;letter-spacing:.18em;font-size:14px;text-decoration:none;text-transform:uppercase}
+.links{display:flex;gap:30px;align-items:center;font-size:13px;text-transform:uppercase}.links a{text-decoration:none}.links a:hover{text-decoration:underline}
+.navbtn{background:#fff;color:#000;padding:12px 24px;font:500 13px "Inter Tight";text-transform:uppercase;letter-spacing:.02em}
+.hero{position:relative;height:100vh;min-height:620px;background:#000;color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden}
+.bg,.bg svg{position:absolute;inset:0;width:100%;height:100%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.15) 45%,rgba(0,0,0,.6))}
+.hc{position:relative;z-index:2;padding:0 5vw}
+h1,h2{font-weight:300;margin:0}h1{font-size:clamp(46px,9vw,112px);line-height:.93;letter-spacing:-.06em;max-width:12ch;margin-inline:auto}
+.ghost{display:inline-block;border:1px solid #fff;color:#fff;padding:16px 32px;font:400 14px "Inter Tight";text-transform:uppercase;text-decoration:none;margin-top:32px;transition:background .2s,color .2s}.ghost:hover{background:#fff;color:#000}
+.cap{font-size:13px;margin-top:16px;color:#ddd}
+.stats{background:#000;color:#fff;padding:96px 4vw}.stats .in{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;text-align:center}
+.stats b{display:block;font-weight:300;font-size:clamp(72px,11vw,128px);letter-spacing:-.06em;line-height:1}.stats sup{font-size:.35em;letter-spacing:0}.stats span{font-size:12px;text-transform:uppercase;color:var(--ash);letter-spacing:.06em}
+.sec{max-width:1200px;margin:auto;padding:110px 4vw 40px;text-align:center}
+.sec h2{font-size:clamp(36px,5.5vw,64px);letter-spacing:-.05em;line-height:1}.sec .sub{font:400 24px/1.1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;color:var(--ash);margin:14px 0 0}
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:36px 0 36px}.pill{border-radius:100px;padding:8px 18px;font-size:14px}.pill[aria-pressed="true"]{background:var(--fog)}.pill:hover{background:#eee}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:24px;text-align:left}
+.card{position:relative;height:400px;border-radius:8px;overflow:hidden;color:#fff;cursor:pointer;background:#111}
+.card svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.card:hover svg{transform:scale(1.07)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.05) 62%)}
+.tag{position:absolute;top:16px;left:16px;z-index:2;background:#fff;color:#000;font-size:11px;text-transform:uppercase;padding:4px 10px;letter-spacing:.04em}
+.ci{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px}.ci small{font-size:12px;color:#ccc;text-transform:uppercase;letter-spacing:.05em}.ci h3{font-weight:300;font-size:26px;line-height:1.05;letter-spacing:-.04em;margin:6px 0 4px}
+.ci p{margin:0;font-size:13px;color:#bbb;max-width:30ch}.cr{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}.price{font-weight:300;font-size:30px;letter-spacing:-.04em;line-height:1}
+.add{border:1px solid #fff;padding:9px 14px;font-size:12px;text-transform:uppercase;transition:.2s}.add:hover{background:#fff;color:#000}
+.arrow{position:absolute;right:20px;top:18px;z-index:2;font-size:20px}
+.dark{background:#000;color:#fff;margin-top:100px;padding:110px 4vw}.dark .in{max-width:1200px;margin:auto}.dark h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;max-width:14ch}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px}.feat div{background:var(--ch);border-radius:8px;padding:34px 30px 56px;position:relative;min-height:260px}
+.feat h3{font-weight:300;font-size:22px;letter-spacing:-.03em;margin:0 0 12px}.feat p{margin:0;font-size:14px;color:#aaa}.feat i{position:absolute;right:26px;bottom:22px;font-style:normal}
+.cta{text-align:center;padding:130px 5vw}.cta h2{font-size:clamp(38px,6vw,72px);letter-spacing:-.06em;line-height:.95;max-width:13ch;margin:0 auto 32px}
+.ghost.d{border-color:#000;color:#000}.ghost.d:hover{background:#000;color:#fff}.ghost.d{margin-top:0}
+footer{background:#000;color:var(--ash);padding:60px 4vw 90px;font-size:13px}footer .in{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}footer b{color:#fff;font-weight:500}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#fff;color:#000;border:1px solid #000;display:grid;place-items:center;z-index:35;text-decoration:none;font-size:24px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:50;padding:16px;align-items:center;justify-content:center}.ov.on{display:flex}.ov.side{justify-content:flex-end;padding:0;align-items:stretch}
+.m{background:#fff;color:#000;border-radius:8px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:30px;animation:pop .25s}.ov.side .m{border-radius:0;max-height:none;max-width:440px;animation:sl .3s}
+@keyframes pop{from{transform:translateY(14px);opacity:0}}@keyframes sl{from{transform:translateX(50px);opacity:0}}
+.m h3{font-weight:300;font-size:34px;letter-spacing:-.05em;line-height:1;margin:0 0 10px}.x{float:right;font-size:18px;width:34px;height:34px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--fog);font-size:14px}.tot{font-size:20px;font-weight:500;border:0}
+.btn{background:var(--ch);color:#fff;padding:15px 28px;font:500 13px "Inter Tight";text-transform:uppercase;letter-spacing:.03em;transition:background .2s}.btn:hover{background:#000}.w{width:100%;margin-top:16px}
+.m label{display:block;font-size:12px;text-transform:uppercase;margin:14px 0 5px;color:#555}.m input{width:100%;padding:13px;border:1px solid var(--fog);border-radius:8px;font:inherit}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#b00020;font-size:13px;min-height:20px}.spin{width:42px;height:42px;border:3px solid var(--fog);border-top-color:#000;border-radius:50%;animation:r 1s linear infinite;margin:28px auto}@keyframes r{to{transform:rotate(360deg)}}
+.rec{border:1px dashed #999;border-radius:8px;padding:18px;font-size:13px}.day{display:flex;gap:14px;margin:9px 0;font-size:14px}.day b{min-width:50px;font-weight:500}
+@media(max-width:820px){.links a{display:none}.ov.side{align-items:flex-end}.ov.side .m{max-height:88vh;border-radius:8px 8px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#globe{position:absolute;inset:0;width:100%;height:100%;z-index:1}.hero::after{z-index:0}
+h1 span{display:inline-block;animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{animation:up .8s backwards;transition:transform .25s ease-out;will-change:transform}.card:nth-child(3n+2){animation-delay:.1s}.card:nth-child(3n){animation-delay:.2s}
+.card::before{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}.card:hover::before{opacity:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<nav id="nav"><a class="logo" href="#top">Becefegé Travel</a><div class="links"><a href="#paquetes">Paquetes</a><a href="#porque">Por qué nosotros</a><a href="#contacto">Contacto</a><a href="#" id="login">Ingresar</a><button class="navbtn" id="cartbtn">Carrito (0)</button></div></nav>
+<header class="hero" id="top"><div class="bg" id="herobg"></div><canvas id="globe" aria-hidden="true"></canvas><div class="hc"><h1>Un viaje lo hace real.</h1><a class="ghost" href="#paquetes">Explorar paquetes</a><div class="cap">Pago en línea. Comprobante al instante.</div></div></header>
+<div class="stats"><div class="in"><div><b>15</b><span>Destinos</span></div><div><b>6</b><span>Categorías de viaje</span></div><div><b>4<sup>,</sup>9</b><span>Valoración de viajeros</span></div></div></div>
+<section class="sec" id="paquetes"><h2>Elige tu próximo destino</h2><p class="sub">Precios por persona en dólares. Incluyen hotel, traslados y tours guiados.</p><div class="pills" id="pills"></div><div class="grid" id="grid"></div></section>
+<section class="dark" id="porque"><div class="in"><h2>Todo lo que necesitas para viajar tranquilo.</h2><div class="feat"><div><h3>Pagos protegidos</h3><p>Compra en línea con datos cifrados y comprobante inmediato.</p><i>→</i></div><div><h3>Asesoría por WhatsApp</h3><p>Resolvemos tus dudas de lunes a sábado, de 8:00 a 18:00.</p><i>→</i></div><div><h3>Precios claros</h3><p>Ves el IVA y el total antes de pagar. Sin cargos ocultos.</p><i>→</i></div><div><h3>Comprobante digital</h3><p>Vista previa y descarga cuando completes tu compra.</p><i>→</i></div></div></div></section>
+<section class="cta" id="contacto"><h2>¿Hablamos de tu próximo viaje?</h2><a class="ghost d" id="wa2" target="_blank" rel="noopener">Escribir por WhatsApp</a></section>
+<footer><div class="in"><div><b>Becefegé Travel S.A.</b><br>RUC 0999999999001</div><div>Av. 25 de Julio y Av. Pío Jaramillo Alvarado<br>Guayaquil, Ecuador</div><div>becefegetravel@outlook.com<br>0988 482 831</div><div>Proyecto académico. Datos y pagos ficticios.</div></div></footer>
+<a class="fab" id="wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<div class="ov" id="ov"><div class="m" id="md" role="dialog" aria-modal="true"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var WA="593988482831";
+var C={a:["Islas y Playas",["#161616","#8c8c8c"],"#f4f4f4",["#6b6b6b","#3a3a3a","#0e0e0e"],1,0],b:["Aventura y Naturaleza",["#0d0d0d","#727272"],"#e9e9e9",["#555","#2c2c2c","#080808"],0,0],c:["Cultura y Ciudades",["#1c1c1c","#a4a4a4"],"#f0f0f0",["#707070","#404040","#111"],0,1],d:["Caribe Todo Incluido",["#101010","#9c9c9c"],"#fafafa",["#777","#444","#151515"],1,0],e:["Sudamérica",["#141414","#808080"],"#eee",["#666","#383838","#0b0b0b"],0,0],f:["Grandes Destinos",["#090909","#6c6c6c"],"#ddd",["#4d4d4d","#2a2a2a","#080808"],0,1]};
+var P=[["a","Galápagos Esencial","5 días / 4 noches",1250,"Más vendido","Santa Cruz y San Cristóbal: lobos marinos, tortugas gigantes y snorkel."],["a","Montañita Surf & Sol","3 días / 2 noches",149,"","Clases de surf, playa y vida nocturna frente al Pacífico."],["a","Ruta del Spondylus","4 días / 3 noches",285,"","Salinas, Puerto López e Isla de la Plata con avistamiento de ballenas."],["b","Baños Aventura","3 días / 2 noches",189,"Popular","Cascadas, puenting, ruta en bici y aguas termales."],["b","Amazonía: Tena y Misahuallí","4 días / 3 noches",320,"","Selva, rafting en el río Napo y comunidades kichwa."],["b","Cotopaxi y Quilotoa","3 días / 2 noches",210,"","Volcán, laguna de cráter y mercados andinos."],["c","Cuenca Patrimonial","3 días / 2 noches",215,"","Centro histórico, sombreros de paja y Parque Cajas."],["c","Quito Colonial","3 días / 2 noches",199,"","Casco colonial, teleférico y Mitad del Mundo."],["c","Guayaquil Histórico","2 días / 1 noche",99,"Económico","Malecón, Las Peñas, Cerro Santa Ana y gastronomía local."],["d","Cancún All Inclusive","5 días / 4 noches",1390,"Más vendido","Todo incluido frente al mar y excursión a Chichén Itzá."],["d","Punta Cana","6 días / 5 noches",1650,"","Resort todo incluido, Isla Saona y playas de arena blanca."],["d","Cartagena de Indias","4 días / 3 noches",890,"","Ciudad amurallada, Islas del Rosario y noches de salsa."],["e","Cusco y Machu Picchu","6 días / 5 noches",1480,"Favorito","Valle Sagrado, tren a Aguas Calientes y la ciudadela inca."],["e","Río de Janeiro","6 días / 5 noches",1720,"","Cristo Redentor, Pan de Azúcar y Copacabana."],["f","París y Roma","9 días / 8 noches",3450,"Premium","Torre Eiffel, Louvre, Coliseo y Vaticano en un solo viaje."]];
+var cat="all",cart={},uid=0,$=function(s){return document.querySelector(s)};
+var f=function(n){return"$"+n.toFixed(n%1?2:0).replace(/\B(?=(\d{3})+(?!\d))/g,".")};
+function R(s){return function(){s=s*16807%2147483647;return s/2147483647}}
+function scene(k,seed){var c=C[k],r=R(seed*977+13),id="g"+(uid++),h='<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[1][0]+'"/><stop offset="1" stop-color="'+c[1][1]+'"/></linearGradient></defs><rect width="400" height="260" fill="url(#'+id+')"/><circle cx="'+(90+r()*220)+'" cy="'+(78+r()*40)+'" r="'+(24+r()*18)+'" fill="'+c[2]+'" opacity=".9"/>';
+var amp=k=="e"||k=="b"?125:72;for(var l=0;l<3;l++){var y=148+l*30,p="M0 260L0 "+y,n=6+l*2;for(var i=1;i<=n;i++)p+="L"+(i*400/n)+" "+(y-r()*(amp-l*18));h+='<path d="'+p+'L400 260Z" fill="'+c[3][l]+'"/>'}
+if(c[5])for(var x=0;x<400;x+=24){var bh=30+r()*88;h+='<rect x="'+x+'" y="'+(238-bh)+'" width="'+(14+r()*10)+'" height="'+bh+'" fill="'+c[3][2]+'"/>'}
+if(c[4]){h+='<rect y="198" width="400" height="62" fill="'+c[3][1]+'" opacity=".85"/>';for(var w=0;w<4;w++)h+='<path d="M0 '+(210+w*12)+'q25-7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" stroke="#fff" stroke-opacity=".3" fill="none"/>'}
+return h+'<rect width="400" height="260" filter="url(#gr)" opacity=".22" style="mix-blend-mode:overlay"/></svg>'}
+function chips(){var h='<button class="pill" aria-pressed="'+(cat=="all")+'" data-c="all">Todos</button>';for(var k in C)h+='<button class="pill" aria-pressed="'+(cat==k)+'" data-c="'+k+'">'+C[k][0]+"</button>";$("#pills").innerHTML=h}
+function grid(){var h="";P.forEach(function(p,i){if(cat!="all"&&p[0]!=cat)return;h+='<article class="card" data-v="'+i+'" tabindex="0">'+scene(p[0],i+3)+(p[4]?'<span class="tag">'+p[4]+"</span>":"")+'<span class="arrow">→</span><div class="ci"><small>'+C[p[0]][0]+" · "+p[2]+"</small><h3>"+p[1]+"</h3><p>"+p[5]+'</p><div class="cr"><div class="price">'+f(p[3])+'</div><button class="add" data-a="'+i+'">Agregar +</button></div></div></article>'});$("#grid").innerHTML=h}
+function count(){var n=0;for(var k in cart)n+=cart[k];$("#cartbtn").textContent="Carrito ("+n+")"}
+function open(h,side){$("#ov").className="ov on"+(side?" side":"");$("#md").innerHTML='<button class="x" data-x aria-label="Cerrar">✕</button>'+h}
+function close(){$("#ov").className="ov"}
+function wa(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+var DAYS={a:["Llegada, traslado y bienvenida frente al mar","Excursiones guiadas y tiempo libre en la playa","Actividad estrella del destino y despedida"],b:["Llegada y recorrido de reconocimiento","Día completo de aventura con guías certificados","Mañana libre y regreso"],c:["Llegada y paseo por el centro histórico","Museos, gastronomía local y miradores","Compras artesanales y regreso"],d:["Traslado al resort y bienvenida todo incluido","Excursión principal y día de playa","Tiempo libre y regreso"],e:["Llegada y city tour de aclimatación","Visita al sitio emblemático con guía local","Gastronomía, compras y regreso"],f:["Llegada y traslado al hotel céntrico","Recorrido por los íconos de cada ciudad","Tiempo libre, compras y regreso"]};
+function detail(i){var p=P[i];open("<h3>"+p[1]+'</h3><p style="color:#666;margin:0 0 12px">'+C[p[0]][0]+" · "+p[2]+"</p><p>"+p[5]+"</p><b>Itinerario sugerido</b>"+DAYS[p[0]].map(function(t,n){return'<div class="day"><b>Día '+(n+1)+"</b><span>"+t+"</span></div>"}).join("")+'<p style="font-size:13px;color:#666"><b>Incluye:</b> hotel, traslados, tours guiados y desayunos.<br><b>No incluye:</b> propinas y gastos personales.</p><div class="ln tot"><span>'+f(p[3])+'</span><button class="btn" data-a="'+i+'">Agregar al carrito</button></div><p><a href="'+wa("Hola Becefegé Travel, me interesa el paquete "+p[1]+". ¿Hay disponibilidad?")+'" target="_blank" rel="noopener">Consultar por WhatsApp</a></p>')}
+function tt(){var s=0;for(var k in cart)s+=P[k][3]*cart[k];return{s:s,i:s*.15,t:s*1.15}}
+function cartView(){var h="<h3>Tu carrito</h3>",ks=Object.keys(cart);if(!ks.length){open(h+'<p style="color:#666">Aún no agregaste paquetes. Explora el catálogo y elige tu próximo viaje.</p>',1);return}
+ks.forEach(function(k){h+='<div class="ln"><span>'+P[k][1]+" × "+cart[k]+"</span><span>"+f(P[k][3]*cart[k])+' <button data-r="'+k+'" aria-label="Quitar">✕</button></span></div>'});var t=tt();
+open(h+'<div class="ln"><span>Subtotal</span><span>'+f(t.s)+'</span></div><div class="ln"><span>IVA 15%</span><span>'+f(t.i)+'</span></div><div class="ln tot"><span>Total</span><span>'+f(t.t)+'</span></div><button class="btn w" data-pay>Continuar al pago</button>',1)}
+function brand(n){return/^4/.test(n)?"Visa":/^(5[1-5]|2[2-7])/.test(n)?"Mastercard":""}
+function payView(){open('<h3>Pago con tarjeta</h3><p style="color:#666;font-size:13px">Pago simulado: usa datos ficticios, por ejemplo 4111 1111 1111 1111.</p><label>Nombre completo</label><input id="nm" autocomplete="off"><label>Correo</label><input id="em" type="email" autocomplete="off"><label>Número de tarjeta <b id="br" style="float:right"></b></label><input id="cn" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off"><div class="two"><div><label>Vence (MM/AA)</label><input id="ex" maxlength="5" placeholder="08/29"></div><div><label>CVV</label><input id="cv" type="password" maxlength="4" inputmode="numeric"></div></div><div class="err" id="er"></div><button class="btn w" data-confirm>Pagar '+f(tt().t)+"</button>")}
+function pay(){var n=$("#cn").value.replace(/\D/g,""),nm=$("#nm").value.trim(),em=$("#em").value.trim(),ex=$("#ex").value,cv=$("#cv").value,e="";
+if(!nm||em.indexOf("@")<1)e="Escribe tu nombre y un correo válido.";else if(n.length<13)e="El número de tarjeta está incompleto.";else if(!/^(0[1-9]|1[0-2])\/\d\d$/.test(ex))e="La fecha debe tener el formato MM/AA.";else if(cv.length<3)e="El CVV debe tener 3 o 4 dígitos.";if(e){$("#er").textContent=e;return}
+open('<h3 style="text-align:center">Procesando pago…</h3><div class="spin"></div>');var t=tt(),it=Object.keys(cart).map(function(k){return[P[k][1],cart[k],P[k][3]*cart[k]]});
+setTimeout(function(){var h='<h3>Pago aprobado.</h3><div class="rec"><b>Becefegé Travel S.A.</b><br>RUC 0999999999001<br>Av. 25 de Julio y Av. Pío Jaramillo Alvarado, Guayaquil<hr><b>Comprobante N.º BCF-'+String(Math.floor(Math.random()*900000+100000))+"</b><br>Fecha: "+new Date().toLocaleDateString("es-EC")+"<br>Cliente: "+nm+" ("+em+")<br>Pago: "+(brand(n)||"Tarjeta")+" terminada en "+n.slice(-4)+"<hr>";
+it.forEach(function(x){h+='<div class="ln"><span>'+x[0]+" × "+x[1]+"</span><span>"+f(x[2])+"</span></div>"});h+='<div class="ln"><span>Subtotal</span><span>'+f(t.s)+'</span></div><div class="ln"><span>IVA 15%</span><span>'+f(t.i)+'</span></div><div class="ln tot"><span>Total</span><span>'+f(t.t)+'</span></div></div><button class="btn w" data-done>Seguir explorando</button>';cart={};count();open(h)},1800)}
+document.addEventListener("click",function(e){if(e.target.id=="ov"){close();return}var t=e.target.closest("button,.card"),d=t&&t.dataset;if(!t)return;
+if(d.a!==undefined){e.stopPropagation();cart[d.a]=(cart[d.a]||0)+1;count();if(t.className=="add"){t.textContent="Agregado ✓";setTimeout(function(){t.textContent="Agregar +"},900)}}
+else if(d.c){cat=d.c;chips();grid()}else if(d.v!==undefined)detail(+d.v);else if(d.r){delete cart[d.r];count();cartView()}else if(t.id=="cartbtn")cartView();else if("pay" in d)payView();else if("confirm" in d)pay();else if("done" in d||"x" in d)close()});
+document.addEventListener("input",function(e){if(e.target.id=="cn"){var v=e.target.value.replace(/\D/g,"").slice(0,16);e.target.value=v.replace(/(.{4})/g,"$1 ").trim();$("#br").textContent=brand(v)}if(e.target.id=="ex"){var x=e.target.value.replace(/\D/g,"").slice(0,4);e.target.value=x.length>2?x.slice(0,2)+"/"+x.slice(2):x}});
+document.addEventListener("keydown",function(e){if(e.key=="Escape")close();if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("card"))detail(+e.target.dataset.v)});
+addEventListener("scroll",function(){$("#nav").classList.toggle("solid",scrollY>60)});
+$("#login").onclick=function(e){e.preventDefault();open('<h3>Ingresar</h3><p style="color:#666">El inicio de sesión funcionará en la versión con PHP y base de datos.</p><button class="btn w" data-x>Entendido</button>')};
+$("#herobg").innerHTML=scene("a",7);$("#wa").href=$("#wa2").href=wa("Hola Becefegé Travel, quisiera información sobre sus paquetes.");
+chips();grid();
+(function(){
+var h1=document.querySelector("h1");h1.innerHTML=h1.textContent.split(" ").map(function(w,i){return'<span style="animation-delay:'+(.25+i*.14)+'s">'+w+"</span>"}).join(" ");
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover)").matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll(".stats .in>div,.sec h2,.sec .sub,.dark h2,.feat div,.cta h2,.cta a").forEach(function(el){el.classList.add("rv");io.observe(el)});
+addEventListener("scroll",function(){var hc=document.querySelector(".hc");if(scrollY<900&&!calm){hc.style.transform="translateY("+scrollY*.3+"px)";hc.style.opacity=Math.max(0,1-scrollY/650)}});
+var g=$("#grid");if(fine&&!calm){g.addEventListener("pointermove",function(e){var c=e.target.closest(".card");if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform="perspective(900px) rotateY("+(x-.5)*14+"deg) rotateX("+(.5-y)*14+"deg) scale(1.02)";c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});g.addEventListener("pointerleave",function(e){if(e.target.classList&&e.target.classList.contains("card"))e.target.style.transform=""},true)}
+try{
+if(!window.THREE)throw 0;
+var T=THREE,cv=$("#globe"),rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,60);cam.position.z=8;
+var G=new T.Group();sc.add(G);var Rr=3;
+function ll(lat,lon){var p=(90-lat)*Math.PI/180,t=(lon+180)*Math.PI/180;return new T.Vector3(-Rr*Math.sin(p)*Math.cos(t),Rr*Math.cos(p),Rr*Math.sin(p)*Math.sin(t))}
+G.add(new T.Mesh(new T.SphereGeometry(Rr*.995,64,48),new T.MeshBasicMaterial({color:0x040404})));
+var pts=[],N=3400;for(var i=0;i<N;i++){var y=1-2*(i+.5)/N,rr=Math.sqrt(1-y*y),a=i*2.399963;pts.push(Math.cos(a)*rr*Rr,y*Rr,Math.sin(a)*rr*Rr)}
+var pg=new T.BufferGeometry();pg.setAttribute("position",new T.Float32BufferAttribute(pts,3));
+G.add(new T.Points(pg,new T.PointsMaterial({color:0xffffff,size:.03,transparent:true,opacity:.55})));
+var lm=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.1}),c;
+for(var la=-60;la<=60;la+=30){c=[];for(var lo=-180;lo<=180;lo+=6)c.push(ll(la,lo));G.add(new T.Line(new T.BufferGeometry().setFromPoints(c),lm))}
+for(var lo2=-180;lo2<180;lo2+=30){c=[];for(var la2=-90;la2<=90;la2+=6)c.push(ll(la2,lo2));G.add(new T.Line(new T.BufferGeometry().setFromPoints(c),lm))}
+var o=ll(-2.17,-79.9),dest=[[21.16,-86.85],[-13.5,-71.97],[-22.9,-43.2],[48.85,2.35],[-0.74,-90.3],[41.9,12.5]],arcs=[],dots=[],mk=new T.MeshBasicMaterial({color:0xffffff});
+dest.forEach(function(d){var q=ll(d[0],d[1]),m=o.clone().add(q).multiplyScalar(.5),dist=o.distanceTo(q);m.normalize().multiplyScalar(Rr*(1+Math.min(.55,dist*.09)));
+var cu=new T.QuadraticBezierCurve3(o,m,q);G.add(new T.Line(new T.BufferGeometry().setFromPoints(cu.getPoints(64)),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55})));
+var dt=new T.Mesh(new T.SphereGeometry(.05,10,10),mk);G.add(dt);arcs.push(cu);dots.push(dt);
+var mm=new T.Mesh(new T.SphereGeometry(.045,10,10),mk);mm.position.copy(q);G.add(mm)});
+var home=new T.Mesh(new T.SphereGeometry(.08,12,12),mk);home.position.copy(o);G.add(home);
+var ring=new T.Mesh(new T.RingGeometry(.1,.12,40),new T.MeshBasicMaterial({color:0xffffff,transparent:true,side:T.DoubleSide}));ring.position.copy(o);ring.lookAt(o.clone().multiplyScalar(2));G.add(ring);
+var sp=[];for(var s=0;s<700;s++)sp.push((Math.random()-.5)*44,(Math.random()-.5)*26,-6-Math.random()*12);
+var sg=new T.BufferGeometry();sg.setAttribute("position",new T.Float32BufferAttribute(sp,3));var stars=new T.Points(sg,new T.PointsMaterial({color:0xffffff,size:.05,transparent:true,opacity:.7}));sc.add(stars);
+var sk=1;function rs(){var w=cv.clientWidth,h=cv.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sk=Math.min(1,w/900+.4);G.scale.setScalar(sk);G.position.y=-3.3*sk}
+addEventListener("resize",rs);rs();
+var mx=0,my=0,t0=performance.now();addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function fr(now){var t=(now-t0)/1000;G.rotation.y=Math.sin(t*.18)*.55+mx*.35;G.rotation.x=-.7+my*.15;stars.rotation.y=t*.01+mx*.05;
+dots.forEach(function(d,i){d.position.copy(arcs[i].getPoint((t*.11+i*.17)%1))});
+var k=(t*.7)%1;ring.scale.setScalar(1+k*2.2);ring.material.opacity=.7*(1-k);
+if(scrollY<innerHeight*1.1)rd.render(sc,cam);if(!calm)requestAnimationFrame(fr)}
+if(calm)fr(t0+2000);else requestAnimationFrame(fr);$("#herobg").style.display="none";
+}catch(err){}
+})();
+</script>
+</body>
+</html>
