@@ -4,7 +4,15 @@ Sitio web de una agencia de viajes ficticia de Guayaquil, Ecuador. Catálogo de 
 
 > **Proyecto académico.** La empresa, los datos, los clientes y los pagos son ficticios. No se procesan cobros reales y no se guarda el número completo de ninguna tarjeta ni su CVV.
 
-El nombre viene de las iniciales **BCFGG** pronunciadas en español.
+## Integrantes · Grupo 1
+
+- Barahona Montero Stalyn Rodolfo
+- Chalen Parraga Jonathan David
+- Fajardo Moran Cristhian Joel
+- Gallardo Suarez Tania Paola
+- Gonzalez Parrales Lucciola Angela
+
+El nombre de la agencia viene de las iniciales de nuestros apellidos, **B**arahona, **C**halen, **F**ajardo, **G**allardo y **G**onzález (**BCFGG**), pronunciadas en español: «Becefegé».
 
 ## Tecnologías
 
