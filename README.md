@@ -106,8 +106,6 @@ becefege/
 4. Copia `config.example.php` como `config.php` y ajusta los datos (puerto de MySQL, número de WhatsApp, correo).
 5. Abre <http://localhost/becefege/>.
 
-Si en tu equipo hay otro MySQL usando el puerto 3306, cambia el puerto de MariaDB de XAMPP (por ejemplo a 3307 en `xampp/mysql/bin/my.ini`) y usa ese valor en `DB_PORT`.
-
 ## Credenciales de prueba
 
 | Rol | Usuario | Clave |
