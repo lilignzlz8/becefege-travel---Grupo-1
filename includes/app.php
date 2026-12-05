@@ -116,16 +116,18 @@ function img_sm(?string $ruta): string
 
 function redirigir(string $ruta): never
 {
-    $destino = str_starts_with($ruta, BASE_URL) ? $ruta : url($ruta);
+    // Una ruta que ya empieza con BASE_URL/ es absoluta; el resto se arma con url().
+    // Funciona igual con el sitio en una carpeta (/becefege) o en la raíz del dominio (BASE_URL vacío).
+    $destino = str_starts_with($ruta, BASE_URL . '/') ? $ruta : url($ruta);
     header('Location: ' . $destino);
     exit;
 }
 
-/** Solo acepta rutas internas del sitio (evita redirecciones abiertas). */
+/** Solo acepta rutas internas del sitio (evita redirecciones abiertas, también del tipo //otro-sitio). */
 function volver_seguro(?string $volver, string $porDefecto = 'index.php'): string
 {
     $volver = (string)$volver;
-    if ($volver !== '' && str_starts_with($volver, BASE_URL . '/') && !preg_match('#//|\\\\|[\r\n]#', substr($volver, 1))) {
+    if ($volver !== '' && str_starts_with($volver, BASE_URL . '/') && !preg_match('#//|\\\\|[\r\n]#', $volver)) {
         return $volver;
     }
     return url($porDefecto);
