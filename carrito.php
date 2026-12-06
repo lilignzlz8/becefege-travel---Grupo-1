@@ -28,18 +28,33 @@ if (es_post()) {
             }
             break;
         case 'actualizar':
+            $ajustados = 0;
+            $invalidos = 0;
             foreach ((array)($_POST['cantidades'] ?? []) as $pid => $c) {
                 $pid = (int)$pid;
-                if (isset($carrito[$pid])) {
-                    $c = (int)$c;
-                    if ($c <= 0) {
-                        unset($carrito[$pid]);
-                    } else {
-                        $carrito[$pid] = min(CANTIDAD_MAX, $c);
-                    }
+                if (!isset($carrito[$pid])) {
+                    continue;
+                }
+                if (!is_numeric($c) || (int)$c < 0) {
+                    $invalidos++;          // negativa o no numérica: se ignora y se conserva la cantidad anterior
+                } elseif ((int)$c === 0) {
+                    unset($carrito[$pid]); // cero equivale a quitar el paquete, nunca a comprarlo
+                } elseif ((int)$c > CANTIDAD_MAX) {
+                    $carrito[$pid] = CANTIDAD_MAX;
+                    $ajustados++;
+                } else {
+                    $carrito[$pid] = (int)$c;
                 }
             }
-            $mensaje = 'Carrito actualizado.';
+            if ($invalidos) {
+                $ok = false;
+                $mensaje = 'La cantidad debe ser un número entre 1 y ' . CANTIDAD_MAX . '. No se cambió ese paquete.';
+            } elseif ($ajustados) {
+                $ok = false;
+                $mensaje = 'El cupo máximo es de ' . CANTIDAD_MAX . ' viajeros por paquete. Ajustamos la cantidad a ' . CANTIDAD_MAX . '.';
+            } else {
+                $mensaje = 'Carrito actualizado.';
+            }
             break;
         case 'quitar':
             unset($carrito[$id]);
@@ -90,7 +105,7 @@ require __DIR__ . '/includes/header.php';
     <li aria-current="step">Resumen</li><li>Pasajero</li><li>Pago</li><li>Confirmación</li>
   </ol>
   <div class="split-2">
-    <form method="post" action="<?= url('carrito.php') ?>" id="form-carrito" data-autosubmit>
+    <form method="post" action="<?= url('carrito.php') ?>" id="form-carrito" data-autosubmit data-validate>
       <?= csrf_field() ?>
       <input type="hidden" name="accion" value="actualizar">
       <div class="items">
@@ -102,10 +117,10 @@ require __DIR__ . '/includes/header.php';
               <h3><a href="<?= url('paquete.php?p=' . rawurlencode($i['slug'])) ?>"><?= e($i['nombre']) ?></a></h3>
               <span class="muted"><?= dinero($i['precio']) ?> por persona</span>
             </div>
-            <div class="right">
+            <div class="right" data-err-host>
               <div class="qty">
                 <button type="button" data-qty="-1" aria-label="Quitar un viajero de <?= e($i['nombre']) ?>">−</button>
-                <input type="number" name="cantidades[<?= (int)$i['id'] ?>]" value="<?= (int)$i['cantidad'] ?>" min="1" max="<?= CANTIDAD_MAX ?>" aria-label="Viajeros para <?= e($i['nombre']) ?>">
+                <input type="number" name="cantidades[<?= (int)$i['id'] ?>]" value="<?= (int)$i['cantidad'] ?>" min="1" max="<?= CANTIDAD_MAX ?>" required data-msg="Cupo: de 1 a <?= CANTIDAD_MAX ?> viajeros por paquete." data-msg-req="Escribe cuántos viajeros (1 a <?= CANTIDAD_MAX ?>)." aria-label="Viajeros para <?= e($i['nombre']) ?>">
                 <button type="button" data-qty="1" aria-label="Agregar un viajero a <?= e($i['nombre']) ?>">+</button>
               </div>
               <span class="line-total"><?= dinero($i['total']) ?></span>

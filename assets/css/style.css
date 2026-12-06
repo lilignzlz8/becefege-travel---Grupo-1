@@ -214,6 +214,7 @@ p{text-wrap:pretty}
 .field .err-msg{font-size:13px;color:#000;font-weight:500;display:flex;gap:6px;align-items:center}
 .field .err-msg:empty{display:none}
 .field .err-msg::before{content:"!";width:16px;height:16px;border-radius:50%;background:#000;color:#fff;display:inline-grid;place-items:center;font-size:10px;flex:none}
+.item .right .err-msg{font-size:13px;color:#000;font-weight:500;display:flex;gap:6px;align-items:center;max-width:240px;text-align:left}.item .right .err-msg:empty{display:none}.item .right .err-msg::before{content:"!";width:16px;height:16px;border-radius:50%;background:#000;color:#fff;display:inline-grid;place-items:center;font-size:10px;flex:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
@@ -548,7 +549,7 @@ p{text-wrap:pretty}
   .filters .actions{grid-column:1/-1}
   .item{grid-template-columns:84px minmax(0,1fr)}
   .item img{width:84px;height:70px}
-  .item .right{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;width:100%}
+  .item .right{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%}
   .two,.three{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;height:420px}
   .gallery button:first-child{grid-row:auto;grid-column:1/-1}

@@ -209,7 +209,7 @@
   }
   function showErr(i, m) {
     var id = (i.id || i.name) + "-err", el = document.getElementById(id);
-    if (!el) { el = document.createElement("span"); el.id = id; el.className = "err-msg"; var fld = i.closest(".field"); (fld || i.parentNode).appendChild(el); }
+    if (!el) { el = document.createElement("span"); el.id = id; el.className = "err-msg"; var fld = i.closest(".field, [data-err-host]"); (fld || i.parentNode).appendChild(el); }
     el.textContent = m || "";
     if (m) { i.setAttribute("aria-invalid", "true"); i.setAttribute("aria-describedby", id); } else { i.removeAttribute("aria-invalid"); }
   }

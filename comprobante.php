@@ -27,7 +27,7 @@ require __DIR__ . '/includes/header.php';
   <?php if ($nuevo): ?>
     <div class="success">
       <div class="ok-ic" aria-hidden="true">✓</div>
-      <h2><?= $c['estado'] === 'pagada' ? 'Pago aprobado.' : 'Compra registrada.' ?></h2>
+      <h2><?= $c['estado'] === 'pagada' ? 'Pago simulado aprobado.' : 'Compra registrada.' ?></h2>
       <p><?= $c['estado'] === 'pagada'
           ? 'Gracias por viajar con nosotros. Este es tu comprobante; también lo encuentras en Mis compras.'
           : 'Verificaremos tu ' . ($c['metodo_pago'] === 'deposito' ? 'depósito' : 'transferencia') . ' en un máximo de 24 horas hábiles. Te avisaremos por correo.' ?></p>
